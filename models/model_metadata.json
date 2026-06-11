@@ -1,0 +1,53 @@
+{
+  "project": "superkart-revenue-prediction",
+  "model_family": "XGBoost regression with q10/q90 quantile companion models",
+  "selected_serving_model": "models/superkart_xgb_v1.joblib",
+  "preprocessor": "models/preprocessor.joblib",
+  "interval_models": {
+    "q10": "models/superkart_xgb_q10.joblib",
+    "q90": "models/superkart_xgb_q90.joblib"
+  },
+  "target": "Product_Store_Sales_Total",
+  "unit_of_prediction": "store-product quarterly revenue",
+  "dataset": {
+    "local_path": "data/raw/SuperKart.csv",
+    "verified_rows": 8763,
+    "verified_raw_columns": 12,
+    "source": "SuperKart sales data adapted from BigMart Sales on Kaggle",
+    "license_note": "data/README.md states public Kaggle competition data and not for commercial use"
+  },
+  "evaluation": {
+    "split": "80/20 random row holdout",
+    "random_seed": 42,
+    "metrics_source": "reports/metrics.json",
+    "store_level_metrics": "Generated under reports/metrics.json -> xgboost.by_store when training is rerun from data/raw/SuperKart.csv",
+    "selected_model_metrics": {
+      "rmse": 281.04323552348,
+      "mae": 115.27999267021045,
+      "mape": 4.225124441136108,
+      "r2": 0.9307765852865012
+    },
+    "best_point_model": {
+      "name": "random_forest",
+      "rmse": 278.74068286765714,
+      "mae": 113.31163195230307,
+      "mape": 4.017913081724579,
+      "r2": 0.9319062166294044
+    }
+  },
+  "serving": {
+    "primary_framework": "Streamlit",
+    "primary_entry_point": "app/streamlit_app.py",
+    "launch_command": "streamlit run app/streamlit_app.py",
+    "primary_deployment_target": "Hugging Face Spaces with Streamlit",
+    "startup_training": false,
+    "artifact_loading": "relative paths through src.config and src.predict.load_artifacts"
+  },
+  "limitations": [
+    "This is tabular revenue prediction, not true time-series forecasting.",
+    "Random row split can overstate unseen-store generalization because Store_Id appears in the model.",
+    "Review xgboost.by_store after regenerating reports/metrics.json; the public checkout excludes the raw CSV required to refresh these metrics.",
+    "Prediction interval coverage is a held-out diagnostic, not a formal calibration guarantee.",
+    "The Hugging Face Space was manually checked on 2026-06-11, but external deployment should be re-tested after dependency or artifact changes."
+  ]
+}

@@ -1,0 +1,47 @@
+# Exclude files that should not be in the Docker build context.
+# Keeping the context small speeds up builds and avoids leaking sensitive files.
+
+.git/
+.github/
+.gitignore
+.venv/
+venv/
+archive/
+screenshots/
+
+# Data - never bake raw data into a Docker image
+data/
+
+# Notebooks - not needed at inference time
+notebooks/
+
+# Tests - not needed at inference time
+tests/
+
+# Reports - generated artifacts, not needed in the container
+reports/
+
+# Development files
+*.md
+Makefile
+pyproject.toml
+REFACTOR_PROMPT.md
+
+# Deprecated / to-delete files
+_TO_DELETE_*
+_DEPRECATED_*
+_ARCHIVE_*
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# MLflow runs (potentially large)
+mlruns/

@@ -1,0 +1,94 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments and local interpreters
+.venv/
+venv/
+env/
+ENV/
+archive/
+.python-version
+
+# Build and packaging output
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+.streamlit/secrets.toml
+local_settings.py
+
+# Data files - keep public instructions, not raw/local extracts
+data/raw/
+data/processed/
+data/external/
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+!data/.gitkeep
+!data/README.md
+
+# Model artifacts. The selected portfolio artifacts are intentionally
+# whitelisted because the local API can run without retraining.
+models/*
+!models/.gitkeep
+!models/preprocessor.joblib
+!models/superkart_xgb_v1.joblib
+!models/superkart_xgb_q10.joblib
+!models/superkart_xgb_q90.joblib
+!models/model_metadata.json
+
+# Experiment tracking and generated local artifacts
+mlruns/
+mlartifacts/
+logs/
+*.log
+
+# Docker/local runtime noise
+.docker/
+*.pid
+
+# Archive/to-delete markers
+_TO_DELETE_*
+_DEPRECATED_*
+_ARCHIVE_*
+archive/public_release_cleanup_*/

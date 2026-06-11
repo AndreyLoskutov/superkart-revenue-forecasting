@@ -1,0 +1,36 @@
+[project]
+name = "superkart-revenue-forecasting"
+version = "1.0.0"
+description = "End-to-end retail revenue prediction with XGBoost, FastAPI, and Streamlit"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Andrey Loskutov", email = "aloskutov.dss@gmail.com" }]
+license = { text = "MIT" }
+keywords = [
+    "machine-learning",
+    "xgboost",
+    "regression",
+    "retail-analytics",
+    "revenue-prediction",
+    "mlops",
+    "fastapi",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = [
+    "E501",   # line too long - handled by formatter
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning:starlette"]
